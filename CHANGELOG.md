@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - First version of the Venta / Boneco / Stadler Form integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the Open-Meteo weather example and their scene, widget and documentation entries.
 
-[Unreleased]: https://github.com/gboulvin/gladys-venta-boneco-stadler-form/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-venta-boneco-stadler-form/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-venta-boneco-stadler-form/releases/tag/v1.1.0
