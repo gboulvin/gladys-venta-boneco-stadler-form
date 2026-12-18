@@ -1,12 +1,12 @@
 # Venta / Boneco / Stadler Form
 
-Humidificateurs et purificateurs
+Humidifiers and air purifiers (cloud).
 
 _Intégration Venta / Boneco / Stadler Form pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-venta-boneco-stadler-form/issues).
+> **Assumed cloud API.** Venta, Boneco and Stadler Form publish no official API documentation. `src/venta.js` implements an assumed JSON/REST contract (`POST /auth/login`, `GET /devices`, `GET /devices/{id}`, `POST /devices/{id}/command`) at a configurable base URL. It is untested against the real cloud: correct that one file (and its fake in `test/venta.test.js`) once the real routes are known. Nothing else depends on it.
 
 ## Install
 
