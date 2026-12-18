@@ -1,6 +1,6 @@
 # Venta / Boneco / Stadler Form
 
-Humidificateurs et purificateurs
+Control your Venta, Boneco and Stadler Form humidifiers and air purifiers from Gladys, through the vendors' cloud.
 
 ## Installation
 
@@ -10,11 +10,17 @@ Humidificateurs et purificateurs
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the e-mail and password of your Venta / Boneco / Stadler Form app account. The API URL and the refresh interval (2 minutes by default) rarely need changing. Use **Test the connection**, then run a device scan: each unit becomes a device.
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each unit exposes: power, mode (manual, automatic, sleep), fan speed, humidity, temperature and, for purifiers, PM2.5. Only the cloud is used (no local connection).
+
+## Scenes and dashboards
+
+**Triggers**: water tank empty, filter to replace, device offline. **Actions**: turn a unit on or off, set the mode, refresh the units. **Widget** _Air units_: live humidity, status of each unit and a refresh button.
+
+> Note: the vendors publish no official API; see the repository README for the assumptions made.
 
 ## Help
 

@@ -1,6 +1,6 @@
 # Venta / Boneco / Stadler Form
 
-Venta / Boneco / Stadler Form-Integration für Gladys Assistant.
+Steuern Sie Ihre Luftbefeuchter und Luftreiniger von Venta, Boneco und Stadler Form über die Cloud der Hersteller in Gladys.
 
 ## Installation
 
@@ -10,12 +10,18 @@ Venta / Boneco / Stadler Form-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und geben Sie E-Mail und Passwort Ihres Kontos der Venta-/Boneco-/Stadler-Form-App ein. API-URL und Aktualisierungsintervall (standardmäßig 2 Minuten) müssen selten geändert werden. Klicken Sie auf **Verbindung testen** und starten Sie dann eine Gerätesuche: Jedes Gerät wird zu einem Gladys-Gerät.
 
-## Verwendung
+## Geräte
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Jedes Gerät bietet: Ein/Aus, Modus (manuell, automatisch, Schlaf), Lüfterstufe, Luftfeuchtigkeit, Temperatur und bei Luftreinigern PM2.5. Es wird nur die Cloud genutzt (keine lokale Verbindung).
+
+## Szenen und Dashboards
+
+**Auslöser**: Wassertank leer, Filter wechseln, Gerät offline. **Aktionen**: Gerät ein-/ausschalten, Modus ändern, Geräte aktualisieren. **Widget** _Luftgeräte_: Live-Luftfeuchtigkeit, Status jedes Geräts und Aktualisieren-Schaltfläche.
+
+> Hinweis: Die Hersteller veröffentlichen keine offizielle API; die getroffenen Annahmen stehen in der README des Repositorys.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-venta-boneco-stadler-form/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder öffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-venta-boneco-stadler-form/issues).

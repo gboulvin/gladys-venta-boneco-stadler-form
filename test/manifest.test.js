@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
@@ -29,8 +29,8 @@ const allFields = [
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
 
-// Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+// Manifest actions registered in index.js.
+const REGISTERED_ACTIONS = ['test_connection'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -58,10 +58,7 @@ function isAtLeast(version, required) {
 }
 
 test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
+  const handled = new Set(REGISTERED_ACTIONS);
   for (const action of manifest.actions ?? []) {
     assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
   }
@@ -78,6 +75,28 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
     isAtLeast(minGladysVersion(), CATEGORIES_MIN_GLADYS_VERSION),
     `categories requires gladys_version >= 4.86.0, got "${manifest.gladys_version}"`,
   );
+});
+
+test('the integration is cloud-only, and says so', () => {
+  assert.deepEqual(manifest.transports, ['cloud']);
+});
+
+test('every manifest text exists in en, fr, de and es', () => {
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
+    if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['fr', 'de', 'es']) {
+          if (!node[lang]) missing.push(`${path}.${lang}`);
+        }
+        return;
+      }
+      Object.entries(node).forEach(([k, v]) => walk(v, `${path}.${k}`));
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {

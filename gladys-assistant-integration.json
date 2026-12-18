@@ -3,177 +3,445 @@
   "type": "device",
   "name": "Venta / Boneco / Stadler Form",
   "description": {
-    "en": "Humidificateurs et purificateurs",
-    "fr": "Intégration Venta / Boneco / Stadler Form pour Gladys Assistant.",
-    "de": "Venta / Boneco / Stadler Form-Integration für Gladys Assistant.",
-    "es": "Integración de Venta / Boneco / Stadler Form para Gladys Assistant."
+    "en": "Control Venta, Boneco and Stadler Form humidifiers and air purifiers",
+    "fr": "Pilotez vos humidificateurs et purificateurs Venta, Boneco et Stadler Form",
+    "de": "Venta-, Boneco- und Stadler-Form-Luftbefeuchter und -reiniger steuern",
+    "es": "Controla humidificadores y purificadores Venta, Boneco y Stadler Form"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-venta-boneco-stadler-form:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-venta-boneco-stadler-form/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of your Venta, Boneco or Stadler Form app. Your units then appear in the device scan.",
+        "fr": "Connectez-vous avec le compte de votre application Venta, Boneco ou Stadler Form. Vos appareils apparaissent ensuite dans la recherche d'appareils.",
+        "de": "Melden Sie sich mit dem Konto Ihrer Venta-, Boneco- oder Stadler-Form-App an. Ihre Geräte erscheinen dann in der Gerätesuche.",
+        "es": "Inicia sesión con la cuenta de tu app Venta, Boneco o Stadler Form. Tus aparatos aparecerán en la búsqueda de dispositivos."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "tu@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "API URL (advanced)",
+        "fr": "URL de l'API (avancé)",
+        "de": "API-URL (erweitert)",
+        "es": "URL de la API (avanzado)"
+      },
+      "description": {
+        "en": "Address of the Venta cloud API. Leave the default unless told otherwise.",
+        "fr": "Adresse de l'API du cloud Venta. Gardez la valeur par défaut sauf indication contraire.",
+        "de": "Adresse der Venta-Cloud-API. Standardwert beibehalten, sofern nicht anders angegeben.",
+        "es": "Dirección de la API de la nube de Venta. Deja el valor por defecto salvo indicación contraria."
+      },
+      "placeholder": {
+        "en": "https://...",
+        "fr": "https://...",
+        "de": "https://...",
+        "es": "https://..."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "https://api.venta-app.com/v1"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the units are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des appareils, en secondes (une minute minimum).",
+        "de": "Wie oft die Geräte gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los aparatos, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "water_empty",
+      "label": {
+        "en": "Water tank empty",
+        "fr": "Réservoir d'eau vide",
+        "de": "Wassertank leer",
+        "es": "Depósito de agua vacío"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A humidifier ran out of water.",
+        "fr": "Un humidificateur n'a plus d'eau.",
+        "de": "Einem Luftbefeuchter ist das Wasser ausgegangen.",
+        "es": "A un humidificador se le acabó el agua."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del aparato"
+          }
+        }
+      ]
+    },
+    {
+      "key": "filter_replace",
+      "label": {
+        "en": "Filter to replace",
+        "fr": "Filtre à remplacer",
+        "de": "Filter wechseln",
+        "es": "Filtro por cambiar"
+      },
+      "description": {
+        "en": "A unit asks for a new filter or cleaning disc.",
+        "fr": "Un appareil demande un nouveau filtre ou disque de nettoyage.",
+        "de": "Ein Gerät verlangt einen neuen Filter oder eine Reinigungsscheibe.",
+        "es": "Un aparato pide un filtro o disco de limpieza nuevo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del aparato"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_offline",
+      "label": {
+        "en": "Device offline",
+        "fr": "Appareil hors ligne",
+        "de": "Gerät offline",
+        "es": "Aparato sin conexión"
+      },
+      "description": {
+        "en": "A unit is no longer reachable by the cloud.",
+        "fr": "Un appareil n'est plus joignable par le cloud.",
+        "de": "Ein Gerät ist für die Cloud nicht mehr erreichbar.",
+        "es": "Un aparato ya no es accesible desde la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del aparato"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_power",
+      "label": {
+        "en": "Turn a unit on or off",
+        "fr": "Allumer ou éteindre un appareil",
+        "de": "Gerät ein- oder ausschalten",
+        "es": "Encender o apagar un aparato"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch a humidifier or purifier on or off.",
+        "fr": "Allume ou éteint un humidificateur ou purificateur.",
+        "de": "Schaltet einen Luftbefeuchter oder Luftreiniger ein oder aus.",
+        "es": "Enciende o apaga un humidificador o purificador."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          },
           "required": true
+        },
+        {
+          "key": "power",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "is_on",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Unit is on",
+            "fr": "Appareil allumé",
+            "de": "Gerät ist an",
+            "es": "Aparato encendido"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_mode",
+      "label": {
+        "en": "Set the mode",
+        "fr": "Changer le mode",
+        "de": "Modus ändern",
+        "es": "Cambiar el modo"
+      },
+      "description": {
+        "en": "Choose manual, automatic or sleep mode.",
+        "fr": "Choisit le mode manuel, automatique ou nuit.",
+        "de": "Wählt Manuell-, Automatik- oder Schlafmodus.",
+        "es": "Elige el modo manual, automático o noche."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Aparato"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "default": "auto",
+          "options": [
+            {
+              "value": "manual",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            },
+            {
+              "value": "auto",
+              "label": {
+                "en": "Automatic",
+                "fr": "Automatique",
+                "de": "Automatik",
+                "es": "Automático"
+              }
+            },
+            {
+              "value": "sleep",
+              "label": {
+                "en": "Sleep",
+                "fr": "Nuit",
+                "de": "Schlaf",
+                "es": "Noche"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode set",
+            "fr": "Mode appliqué",
+            "de": "Gesetzter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_units",
+      "label": {
+        "en": "Refresh the units",
+        "fr": "Actualiser les appareils",
+        "de": "Geräte aktualisieren",
+        "es": "Actualizar los aparatos"
+      },
+      "description": {
+        "en": "Read every unit of the account right now.",
+        "fr": "Lit tous les appareils du compte maintenant.",
+        "de": "Liest jetzt alle Geräte des Kontos.",
+        "es": "Lee ahora todos los aparatos de la cuenta."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "units",
+          "type": "number",
+          "label": {
+            "en": "Units read",
+            "fr": "Appareils lus",
+            "de": "Gelesene Geräte",
+            "es": "Aparatos leídos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "air_status",
+      "label": {
+        "en": "Air units",
+        "fr": "Appareils d'air",
+        "de": "Luftgeräte",
+        "es": "Aparatos de aire"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Humidity, status and refresh of your humidifiers and purifiers.",
+        "fr": "Humidité, état et actualisation de vos humidificateurs et purificateurs.",
+        "de": "Feuchte, Status und Aktualisierung Ihrer Luftbefeuchter und -reiniger.",
+        "es": "Humedad, estado y actualización de tus humidificadores y purificadores."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30
     }
   ]
 }
